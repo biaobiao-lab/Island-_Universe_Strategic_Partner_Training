@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>島宇家族辦公室 | 戰略夥伴核心培訓</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;600;700&family=Noto+Serif+TC:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&display=swap" rel="stylesheet">
+    
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    
+    <style>
+        /* =========================================
+           創投專案 CI 色系 & 全域變數 (現代奢華版)
+           ========================================= */
+        :root {
+            --vc-navy: #101e38;         /* 創投深海藍 */
+            --vc-navy-light: #1a2f52;   /* 次級深藍 */
+            --vc-terracotta: #c47c3c;   /* 創投赤陶金 (愛馬仕橘) */
+            --vc-terracotta-light: #dca068; /* 赤陶金亮部 */
+            --vc-champagne: #dfc8a5;    /* 質感香檳金 */
+            --vc-champagne-light: #f6f3ed; /* 淺香檳金底色 */
+            --vc-sand: #fbfaf8;         /* 乾淨沙白 */
+            --text-main: #222222;       /* 墨黑色 */
+            --text-sub: #666666;        /* 附註說明色 */
+            --border-color: rgba(223, 200, 165, 0.35); /* 使用香檳金作為細緻邊框 */
+            --gold-gradient: linear-gradient(135deg, var(--vc-champagne), var(--vc-terracotta)); /* 香檳與橘的奢華漸層 */
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: #05080f; /* 電腦版底色更深邃 */
+            background-image: radial-gradient(circle at 50% 0%, #1a2f52 0%, #05080f 60%);
+            font-family: 'Noto Sans TC', sans-serif;
+            color: var(--text-main);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+        }
+
+        h1, h2, h3, .section-title, .card-title, .title-main, .serif-text, .chapter-num, .brand-logo, .takeaway-title, .conclusion-title {
+            font-family: 'Noto Serif TC', 'Playfair Display', serif;
+        }
+
+        /* =========================================
+           手機專屬容器 (居中顯示宛如高級手冊)
+           ========================================= */
+        .app-wrapper {
+            width: 100%;
+            max-width: 480px; 
+            background-color: var(--vc-champagne-light); 
+            position: relative;
+            box-shadow: 0 20px 80px rgba(0,0,0,0.6);
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        @media (min-width: 481px) {
+            .app-wrapper {
+                margin: 4vh 0;
+                border-radius: 20px; 
+                min-height: 92vh;
+            }
+        }
+
+        /* =========================================
+           動態特效 (絲滑流暢版)
+           ========================================= */
+        .reveal-up { opacity: 0; transform: translateY(40px); transition: all 1s cubic-bezier(0.2, 0.8, 0.2, 1); }
+        .reveal-blur { opacity: 0; filter: blur(10px); transform: translateY(20px); transition: all 1.2s cubic-bezier(0.2, 0.8, 0.2, 1); }
+        .reveal-scale { opacity: 0; transform: scale(0.97) translateY(20px); transition: all 0.8s cubic-bezier(0.2, 0.8, 0.2, 1); }
+        .reveal-left { opacity: 0; transform: translateX(-30px); transition: all 0.9s cubic-bezier(0.2, 0.8, 0.2, 1); }
+        
+        .reveal-up.active, .reveal-left.active { opacity: 1; transform: translate(0); }
+        .reveal-blur.active { opacity: 1; filter: blur(0); transform: translate(0); }
+        .reveal-scale.active { opacity: 1; transform: scale(1) translateY(0); }
+
+        .stagger-item { opacity: 0; transform: translateX(-15px); transition: all 0.6s cubic-bezier(0.2, 0.8, 0.2, 1); }
+        .stagger-container.active .stagger-item { opacity: 1; transform: translateX(0); }
+        .stagger-container.active .stagger-item:nth-child(1) { transition-delay: 0.1s; }
+        .stagger-container.active .stagger-item:nth-child(2) { transition-delay: 0.2s; }
+        .stagger-container.active .stagger-item:nth-child(3) { transition-delay: 0.3s; }
+        .stagger-container.active .stagger-item:nth-child(4) { transition-delay: 0.4s; }
+        .stagger-container.active .stagger-item:nth-child(5) { transition-delay: 0.5s; }
+        .stagger-container.active .stagger-item:nth-child(6) { transition-delay: 0.6s; }
+
+        /* =========================================
+           大師級封面
+           ========================================= */
+        .hero-header {
+            background-color: var(--vc-navy); 
+            background-image: 
+                radial-gradient(circle at 85% 15%, rgba(196, 124, 60, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 10% 80%, rgba(26, 47, 82, 0.8) 0%, var(--vc-navy) 70%);
+            padding: 100px 36px 100px 36px;
+            position: relative;
+            z-index: 10;
+            overflow: hidden;
+        }
+
+        .hero-header::before { content: ''; position: absolute; top: -10%; right: -20%; width: 400px; height: 400px; border: 1px solid rgba(196, 124, 60, 0.1); border-radius: 50%; z-index: 0; pointer-events: none; }
+        .hero-header::after { content: ''; position: absolute; bottom: -15%; right: 10%; width: 200px; height: 200px; border: 1px solid rgba(255, 255, 255, 0.03); border-radius: 50%; z-index: 0; pointer-events: none; backdrop-filter: blur(2px); }
+        
+        .hero-content { position: relative; z-index: 2; }
+        
+        .hero-badge { 
+            display: inline-flex; align-items: center; gap: 6px;
+            font-size: 10px; letter-spacing: 3px; color: rgba(255, 255, 255, 0.8); 
+            background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(4px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 6px 14px; border-radius: 20px; margin-bottom: 36px; text-transform: uppercase; font-weight: 500; 
+        }
+        .hero-badge i { color: var(--vc-terracotta); font-size: 12px; }
+
+        .brand-logo { font-size: 26px; font-weight: 600; letter-spacing: 1.5px; color: #ffffff; line-height: 1.1; margin-bottom: 4px; }
+        .brand-name { font-size: 12px; font-weight: 600; letter-spacing: 12px; color: var(--vc-terracotta); margin-bottom: 48px; display: block; margin-right: -12px; }
+        
+        .title-main { font-size: 34px; font-weight: 700; line-height: 1.4; margin-bottom: 24px; color: #ffffff; letter-spacing: 2px; text-shadow: 0 4px 12px rgba(0,0,0,0.3); }
+        .title-main .fw-light { font-weight: 400; font-size: 28px; opacity: 0.85; }
+        .title-main .text-gold { background: var(--gold-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; display: inline-block; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5)); }
+        
+        /* 封面的副標題區塊：懸掛式精品排版 (Hanging Indent) */
+        .title-desc-wrapper {
+            margin-top: 56px; 
+            position: relative;
+        }
+        .title-desc-wrapper::before {
+            content: '';
+            position: absolute;
+            left: -16px; /* 將裝飾線外推，形成懸掛效果 */
+            top: 4px;
+            bottom: 4px;
+            width: 1.5px; /* 微調線條粗細，更顯精緻 */
+            background: linear-gradient(to bottom, var(--vc-champagne), rgba(196, 124, 60, 0)); 
+        }
+        .desc-text {
+            font-size: 14.5px;
+            color: rgba(255, 255, 255, 0.65); 
+            font-weight: 300;
+            line-height: 1.8;
+            letter-spacing: 1.2px;
+            text-align: justify;
+            font-family: 'Noto Sans TC', sans-serif; /* 確保非襯線體 */
+        }
+        .desc-text .hook {
+            display: block;
+            margin-bottom: 12px;
+            color: var(--vc-champagne); 
+            font-weight: 500;
+            font-size: 12.5px;
+            letter-spacing: 3px;
+        }
+
+        /* =========================================
+           內容區塊與通用組件
+           ========================================= */
+        .content-container { padding: 0 24px 80px; position: relative; z-index: 1; background: var(--vc-champagne-light); } 
+        
+        .section-title { display: flex; align-items: center; margin: 60px 0 28px 0; font-size: 20px; font-weight: 700; color: var(--vc-navy); letter-spacing: 1.5px; position: relative; }
+        .section-title::after { content: ''; flex: 1; height: 1px; background: linear-gradient(to right, var(--vc-champagne), transparent); margin-left: 16px; opacity: 0.8; }
+        .section-title i { color: var(--vc-terracotta); margin-right: 12px; font-size: 28px; background: var(--gold-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+
+        /* 卡片設計升級：高級實體卡質感 */
+        .card {
+            background-color: #ffffff;
+            border-radius: 16px;
+            padding: 32px 28px;
+            margin-bottom: 28px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 12px 30px rgba(16, 30, 56, 0.04), 0 4px 8px rgba(0, 0, 0, 0.02);
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+        .card:hover { transform: translateY(-3px); box-shadow: 0 16px 40px rgba(16, 30, 56, 0.06), 0 6px 12px rgba(0, 0, 0, 0.03); border-color: rgba(223, 200, 165, 0.6); }
+        .card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: var(--gold-gradient); }
+        
+        .card-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 24px; padding-bottom: 16px; border-bottom: 1px solid rgba(16, 30, 56, 0.08); position: relative; z-index: 1; flex-direction: column; }
+        
+        /* 浮水印章節數字 */
+        .chapter-num { position: absolute; top: -10px; right: 10px; font-size: 72px; color: rgba(16, 30, 56, 0.05); font-weight: 700; line-height: 1; z-index: 0; letter-spacing: -3px; user-select: none; }
+        
+        .card-title { font-size: 19px; font-weight: 700; color: var(--vc-navy); line-height: 1.4; display: flex; align-items: center; z-index: 2; position: relative; }
+        .card-title .title-icon { margin-right: 10px; font-size: 24px; color: var(--vc-terracotta); }
+        
+        .time-badge { color: var(--vc-terracotta); font-size: 11px; font-weight: 700; letter-spacing: 1.5px; display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; background: rgba(196, 124, 60, 0.05); border: 1px solid rgba(196, 124, 60, 0.2); border-radius: 4px; z-index: 2; position: relative; }
+        .time-badge i { font-size: 15px; }
+
+        .inline-icon { font-size: 1.2em; vertical-align: -0.15em; margin-right: 6px; color: var(--vc-terracotta); }
+
+        /* =========================================
+           核心目的區塊 (精緻微漸層)
+           ========================================= */
+        .purpose-box {
+            background: linear-gradient(145deg, #fdfcfb, #f6f4f0);
+            border-left: 3px solid var(--vc-terracotta);
+            border-radius: 0 8px 8px 0;
+            padding: 20px 24px;
+            margin-bottom: 28px;
+            position: relative;
+            box-shadow: inset 0 0 0 1px rgba(196, 124, 60, 0.05);
+        }
+        .purpose-title { font-size: 15px; font-weight: 700; color: var(--vc-navy); margin-bottom: 10px; display: flex; align-items: center; letter-spacing: 0.5px; }
+        .purpose-title i { color: var(--vc-terracotta); font-size: 20px; margin-right: 8px; }
+        .purpose-text { font-size: 14.5px; color: var(--text-main); line-height: 1.7; font-weight: 400; text-align: justify; }
+
+        .course-core-label { font-size: 15px; font-weight: 700; color: var(--vc-navy); margin-bottom: 16px; display: flex; align-items: center; letter-spacing: 0.5px; }
+        
+        /* =========================================
+           實戰賦能區塊 (圓角銘牌)
+           ========================================= */
+        .takeaway-box {
+            background-color: #faf9f6; 
+            border: 1px solid rgba(196, 124, 60, 0.15); 
+            border-radius: 12px; 
+            padding: 28px 24px;
+            margin-top: 36px;
+            font-size: 14px;
+            color: var(--text-main);
+            line-height: 1.8;
+            box-shadow: 0 4px 20px rgba(16, 30, 56, 0.02); 
+            position: relative;
+            text-align: justify;
+        }
+        .takeaway-badge {
+            position: absolute; top: -14px; left: 24px;
+            display: inline-flex; align-items: center;
+            background: var(--gold-gradient); color: #ffffff;
+            font-size: 12px; font-weight: 700; letter-spacing: 1px;
+            padding: 4px 14px; border-radius: 20px;
+            box-shadow: 0 4px 10px rgba(196, 124, 60, 0.3);
+        }
+        .takeaway-badge i { margin-right: 6px; font-size: 14px; }
+        .takeaway-title { font-size: 17px; color: var(--vc-navy); font-weight: 700; margin-top: 6px; margin-bottom: 12px; line-height: 1.5; }
+
+        /* =========================================
+           戰略情境區塊
+           ========================================= */
+        .scenario-box {
+            background: rgba(16, 30, 56, 0.02);
+            border-radius: 8px;
+            border: 1px solid rgba(16, 30, 56, 0.06);
+            padding: 16px 20px;
+            margin-bottom: 28px;
+            font-size: 14.5px;
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+        .scenario-box strong { color: var(--vc-navy); display: inline-block; margin-bottom: 8px; font-size: 15px; }
+
+        /* =========================================
+           列表排版 (菱形 Bullet)
+           ========================================= */
+        .list-group { list-style: none; }
+        .list-item { position: relative; padding-left: 24px; margin-bottom: 18px; font-size: 15px; color: var(--text-main); line-height: 1.7; text-align: justify; }
+        .list-item::before { 
+            content: ''; position: absolute; left: 4px; top: 10px; width: 6px; height: 6px; 
+            background: var(--gold-gradient); transform: rotate(45deg); border-radius: 1px; 
+        }
+        .item-title { font-weight: 700; color: var(--vc-navy); margin-right: 4px; }
+        
+        .sub-group-title { font-weight: 700; color: var(--vc-navy); margin: 24px 0 12px 0; font-size: 15px; display: inline-block; border-bottom: 2px solid rgba(196, 124, 60, 0.2); padding-bottom: 4px; }
+        .sub-list-group { list-style: none; padding-left: 6px; margin-bottom: 24px; }
+        .sub-list-item { position: relative; padding-left: 20px; margin-bottom: 14px; font-size: 14.5px; color: var(--text-sub); line-height: 1.6; }
+        .sub-list-item::before { content: ''; position: absolute; left: 4px; top: 11px; width: 8px; height: 2px; background-color: rgba(196, 124, 60, 0.5); border-radius: 2px; }
+
+        /* =========================================
+           流程時間軸
+           ========================================= */
+        .process-timeline { position: relative; margin: 24px 0 36px 0; }
+        .process-timeline::before {
+            content: ''; position: absolute; top: 24px; bottom: 24px; left: 16px; width: 0;
+            border-left: 1px dashed rgba(196, 124, 60, 0.4); z-index: 0;
+        }
+        .process-step { display: flex; align-items: flex-start; margin-bottom: 28px; position: relative; z-index: 1; }
+        .process-step:last-child { margin-bottom: 0; }
+        .step-node {
+            width: 34px; height: 34px; border-radius: 50%; background-color: #ffffff;
+            border: 2px solid var(--vc-terracotta); color: var(--vc-terracotta);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 13px; font-weight: 700; font-family: 'Playfair Display', serif;
+            flex-shrink: 0; margin-right: 20px; box-shadow: 0 0 0 6px #ffffff;
+        }
+        .step-content { padding-top: 4px; flex: 1; }
+        .step-title { font-size: 16px; font-weight: 700; color: var(--vc-navy); margin-bottom: 6px; }
+        .step-desc { font-size: 14.5px; color: var(--text-main); line-height: 1.6; background: rgba(16, 30, 56, 0.02); padding: 12px 16px; border-radius: 8px; border: 1px solid rgba(16, 30, 56, 0.04); margin-top: 8px; }
+
+        /* =========================================
+           特別加碼區 (尊爵香檳金質感)
+           ========================================= */
+        .card-bonus { 
+            background: linear-gradient(160deg, #ffffff, var(--vc-champagne-light)); 
+            color: var(--text-main); border: 1px solid rgba(223, 200, 165, 0.6); 
+            box-shadow: 0 16px 40px rgba(223, 200, 165, 0.2); 
+        }
+        .card-bonus .card-title { color: var(--vc-navy); }
+        .card-bonus .list-item, .card-bonus .step-desc { color: var(--text-main); }
+        .card-bonus .item-title, .card-bonus .sub-group-title { color: var(--vc-terracotta); }
+        .card-bonus .sub-group-title { border-bottom-color: rgba(196, 124, 60, 0.2); }
+        .card-bonus .sub-list-item { color: var(--text-sub); }
+        .card-bonus .card-header { border-bottom-color: rgba(196, 124, 60, 0.15); }
+        
+        .card-bonus .purpose-box { background: linear-gradient(145deg, #ffffff, #fdf9f3); border-color: rgba(196, 124, 60, 0.15); border-left-color: var(--vc-terracotta); box-shadow: inset 0 0 0 1px rgba(196, 124, 60, 0.08); }
+        .card-bonus .purpose-title { color: var(--vc-navy); }
+        .card-bonus .purpose-text { color: var(--text-main); }
+        
+        .card-bonus .scenario-box { background: rgba(196, 124, 60, 0.05); border-color: rgba(196, 124, 60, 0.2); color: var(--text-main); }
+        .card-bonus .scenario-box strong { color: var(--vc-navy); }
+        .card-bonus .course-core-label { color: var(--vc-navy); }
+        
+        .card-bonus .takeaway-box { background: #ffffff; border: 1px solid rgba(196, 124, 60, 0.2); color: var(--text-main); }
+        .card-bonus .takeaway-badge { background: var(--gold-gradient); color: #ffffff; box-shadow: 0 4px 10px rgba(196, 124, 60, 0.3); }
+        .card-bonus .takeaway-title { color: var(--vc-navy); }
+
+        /* =========================================
+           【全新設計】封底總結區塊 (Boutique & Ultra-Premium Conclusion)
+           ========================================= */
+        .conclusion-section {
+            background-color: var(--vc-navy);
+            background-image: radial-gradient(circle at 50% 0%, #1a2f52 0%, var(--vc-navy) 70%);
+            padding: 100px 36px 80px;
+            position: relative;
+            text-align: center;
+            z-index: 10;
+            overflow: hidden; /* 確保浮水印不會超出邊界 */
+            /* 頂級精品雙層內框 */
+            box-shadow: inset 0 0 0 1px rgba(223, 200, 165, 0.15), 
+                        inset 0 0 0 8px var(--vc-navy), 
+                        inset 0 0 0 9px rgba(223, 200, 165, 0.1);
+        }
+        
+        /* 首尾呼應的背景浮水印 (Cover Echo Watermark) */
+        .conclusion-section::after {
+            content: ''; 
+            position: absolute; 
+            bottom: -15%; 
+            right: -20%; 
+            width: 350px; 
+            height: 350px; 
+            border: 1px solid rgba(223, 200, 165, 0.06); 
+            border-radius: 50%; 
+            z-index: 0; 
+            pointer-events: none; 
+            box-shadow: inset 0 0 0 40px rgba(223, 200, 165, 0.01);
+        }
+
+        /* 確保文字與內容層級在浮水印之上 */
+        .conclusion-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .conclusion-icon {
+            font-size: 28px;
+            color: var(--vc-champagne);
+            margin-bottom: 36px;
+            opacity: 0.9;
+        }
+        .conclusion-title {
+            font-family: 'Noto Serif TC', 'Playfair Display', serif;
+            font-size: 20px;
+            font-weight: 500;
+            margin-bottom: 48px;
+            color: #ffffff;
+            letter-spacing: 4px;
+            line-height: 1.6;
+        }
+        .conclusion-title .highlight {
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: block;
+            font-size: 28px;
+            margin-top: 14px;
+            font-weight: 600;
+            letter-spacing: 2px;
+        }
+        .conclusion-text {
+            font-size: 14.5px;
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 2.2;
+            text-align: justify;
+            letter-spacing: 1.5px;
+            font-weight: 300;
+        }
+        .conclusion-text p {
+            margin-bottom: 24px;
+        }
+        
+        /* 宣言金句的分隔線 */
+        .manifesto-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 50px 0 30px;
+            gap: 12px;
+        }
+        .manifesto-divider .line {
+            width: 30px;
+            height: 1px;
+            background: var(--vc-champagne);
+            opacity: 0.4;
+        }
+        .manifesto-divider .icon {
+            color: var(--vc-champagne);
+            font-size: 12px;
+            opacity: 0.6;
+            line-height: 1;
+        }
+
+        .conclusion-text .manifesto-end {
+            font-family: 'Noto Serif TC', 'Playfair Display', serif !important; 
+            font-weight: 500; 
+            color: var(--vc-champagne);
+            text-align: center;
+            font-size: 15px; 
+            letter-spacing: 2px;
+            line-height: 1.8;
+        }
+        
+        .conclusion-text .manifesto-end span {
+            display: block;
+        }
+
+        .app-footer { 
+            background-color: var(--vc-navy); 
+            text-align: center; 
+            padding: 0 24px 60px; 
+            font-size: 10px; 
+            color: rgba(255, 255, 255, 0.3); 
+            letter-spacing: 4px; 
+            text-transform: uppercase; 
+            font-family: 'Playfair Display', serif; 
+        }
+
+        /* 列印樣式 */
+        @media print {
+            @page { size: A4 portrait; margin: 15mm; }
+            body { background-color: var(--vc-champagne-light) !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            .app-wrapper { box-shadow: none !important; max-width: 100% !important; margin: 0 !important; padding: 0 !important; border-radius: 0 !important; min-height: auto; }
+            .hero-header { height: 100vh !important; display: flex; flex-direction: column; justify-content: center; page-break-after: always; break-after: page; padding: 40px !important; background: #08101e !important; }
+            .section-title { page-break-before: always; break-before: page; margin-top: 0 !important; padding-top: 10mm !important; }
+            .card { page-break-inside: avoid; box-shadow: none !important; border: 1px solid var(--border-color) !important; border-top: 4px solid var(--vc-terracotta) !important; border-radius: 0 !important; }
+            .card::before { display: none; }
+            .reveal-up, .reveal-blur, .reveal-scale, .reveal-left, .stagger-item, .stagger-container { opacity: 1 !important; transform: none !important; filter: none !important; transition: none !important; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="app-wrapper">
+
+    <!-- 封面區塊 -->
+    <header class="hero-header">
+        <div class="hero-content reveal-blur">
+            <div class="hero-badge"><i class="ph-fill ph-bookmark"></i> Official Curriculum</div>
+            <div class="brand-logo">Island Universe</div>
+            <div class="brand-name">島宇家族辦公室</div>
+            <h1 class="title-main">戰略夥伴<span class="text-gold">核心培訓</span><br><span class="fw-light">課程大綱</span></h1>
+            
+            <div class="title-desc-wrapper">
+                <div class="desc-text">
+                    <span class="hook">打破單一產業天花板</span>
+                    將高淨值人脈轉化為頂級委任，掌握跨國稅務、金流與傳承利器，跨界躍升為富豪專屬的戰略幕僚。
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="content-container">
+
+        <!-- 第一章 -->
+        <h2 class="section-title reveal-left"><i class="ph-light ph-brain"></i>一、思維、認知、格局提升：定位</h2>
+        <div class="card reveal-scale">
+            <div class="card-header" style="flex-direction: row; justify-content: space-between; align-items: center;">
+                <div class="card-title">核心觀念建構</div>
+                <div class="time-badge"><i class="ph-light ph-clock"></i> 70 MINS</div>
+            </div>
+
+            <div class="purpose-box">
+                <div class="purpose-title"><i class="ph-light ph-target"></i>核心目的</div>
+                <div class="purpose-text">協助戰略夥伴打破傳統「賣產品」的思維框架，換上家族辦公室級別的頂層視角。讓你在面對高淨值客戶時，能迅速建立起不可取代的專家權威感。</div>
+            </div>
+
+            <div class="course-core-label"><i class="ph-light ph-book-open-text inline-icon"></i>課程核心內容：</div>
+            
+            <ul class="list-group stagger-container">
+                <li class="list-item stagger-item"><span class="item-title">市場分析：</span>宏觀解析國際與各行業別現況，建立對話底氣。</li>
+                <li class="list-item stagger-item"><span class="item-title">何謂家族辦公室：</span>揭開頂級財富管理與治理架構的神祕面紗。</li>
+                <li class="list-item stagger-item"><span class="item-title">去產品立場的顧問：</span>學習放下產品本位，以客觀中立的角度建立信任。</li>
+                <li class="list-item stagger-item"><span class="item-title">銷售『解決方案』：</span>轉變銷售模式，精準對接客戶痛點與需求。</li>
+            </ul>
+
+            <div class="takeaway-box">
+                <div class="takeaway-badge"><i class="ph-fill ph-diamond"></i> 實戰賦能</div>
+                <div class="takeaway-title">建構頂層顧問的專家權威與宏觀格局</div>
+                未來面對高資產客戶時，您能自然展現客觀中立的智囊角色，精準洞察其家族與企業的深層需求，以「非銷售」的姿態建立起無可取代的信任基石。
+            </div>
+        </div>
+
+        <!-- 第二章 -->
+        <h2 class="section-title reveal-left"><i class="ph-light ph-compass"></i>二、顧問流程</h2>
+        <div class="card reveal-scale">
+            <div class="card-header" style="flex-direction: row; justify-content: space-between; align-items: center;">
+                <div class="card-title">標準化接洽與締結</div>
+                <div class="time-badge"><i class="ph-light ph-clock"></i> 70 MINS</div>
+            </div>
+
+            <div class="purpose-box">
+                <div class="purpose-title"><i class="ph-light ph-target"></i>核心目的</div>
+                <div class="purpose-text">空有專業卻不知如何開口？本章將為你拆解一套從初次見面到成功簽約的標準化作業流程 (SOP)，有效降低開口難度，大幅提高專案成交勝率。</div>
+            </div>
+
+            <div class="course-core-label"><i class="ph-light ph-book-open-text inline-icon"></i>課程核心內容 (作業流程)：</div>
+
+            <div class="process-timeline stagger-container">
+                <div class="process-step stagger-item">
+                    <div class="step-node">01</div>
+                    <div class="step-content">
+                        <div class="step-title">開發、需求激發</div>
+                        <div class="step-desc">透過議題與需求挖掘，掌握「找到問題，問題就解決一半」的核心關鍵。</div>
+                    </div>
+                </div>
+                <div class="process-step stagger-item">
+                    <div class="step-node">02</div>
+                    <div class="step-content">
+                        <div class="step-title">首次諮詢_Q5</div>
+                        <div class="step-desc">學習在首次會面展現專業並掌握信息權利，順利引導至《需求確認意向書》。</div>
+                    </div>
+                </div>
+                <div class="process-step stagger-item">
+                    <div class="step-node">03</div>
+                    <div class="step-content">
+                        <div class="step-title">定價</div>
+                        <div class="step-desc">依據需求確認意向書，進行精準的報價作業。</div>
+                    </div>
+                </div>
+                <div class="process-step stagger-item">
+                    <div class="step-node">04</div>
+                    <div class="step-content">
+                        <div class="step-title">提案、報價、成交簽約委任</div>
+                        <div class="step-desc">掌握從意向到實質簽約的無縫轉化技巧。</div>
+                    </div>
+                </div>
+                <div class="process-step stagger-item">
+                    <div class="step-node">05</div>
+                    <div class="step-content">
+                        <div class="step-title">專案執行</div>
+                        <div class="step-desc">確保簽約後的專案服務能精準落地。</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="takeaway-box">
+                <div class="takeaway-badge"><i class="ph-fill ph-diamond"></i> 實戰賦能</div>
+                <div class="takeaway-title">掌握高淨值客戶的精準開發與締結系統</div>
+                賦予您主導高端商務談判的專業能力。從深度的需求激發、掌控資訊權利的「Q5 首次諮詢」，到嚴謹的定價與意向書簽署，確保您能將潛在的頂層人脈，高效且系統化地轉化為實質的高額委任專案。
+            </div>
+        </div>
+
+        <!-- 第三章 -->
+        <h2 class="section-title reveal-left"><i class="ph-light ph-stack"></i>三、產品服務_整合專家專業</h2>
+        
+        <div class="card reveal-scale" style="padding: 28px; margin-bottom: 32px;">
+            <div class="purpose-box" style="margin-bottom: 0;">
+                <div class="purpose-title"><i class="ph-light ph-target"></i>核心目的</div>
+                <div class="purpose-text">全面解析島宇家族辦公室擁有的七大核心武器庫！不只是名詞解釋，而是透過文案輔助說明各項專業服務的應用場景，讓你清楚知道面對何種難題時，該端出哪一道具體解方。</div>
+            </div>
+        </div>
+
+        <div class="course-core-label reveal-scale" style="margin-bottom: 24px; font-size: 16px;"><i class="ph-light ph-book-open-text inline-icon"></i>課程核心內容 (七大武器庫)：</div>
+
+        <!-- 武器庫 01 -->
+        <div class="card reveal-scale">
+            <div class="chapter-num" style="top: 10px;">01</div>
+            <div class="card-header">
+                <div class="card-title"><i class="ph-light ph-receipt title-icon"></i>稅務</div>
+                <div class="time-badge" style="margin-top: 12px;"><i class="ph-light ph-clock"></i> 70 MINS</div>
+            </div>
+            
+            <div class="scenario-box">
+                <strong><i class="ph-light ph-lightbulb inline-icon"></i>戰略情境：</strong><br>
+                面對高淨值客戶最頭痛的重稅與反避稅法案，教你如何預先建置堅固的防護網。
+            </div>
+
+            <div class="course-core-label" style="font-size: 15px; margin-bottom: 8px;"><i class="ph-light ph-gear inline-icon"></i>專業細項：</div>
+
+            <div class="sub-group-title">法人節稅：</div>
+            <ul class="sub-list-group stagger-container">
+                <li class="sub-list-item stagger-item"><span class="item-title">中間廠商：</span>透過商業模式設計與架構重組，有效優化境內外稅負。</li>
+                <li class="sub-list-item stagger-item"><span class="item-title">境外費用：</span>協助合理認列並優化企業境外費用，實質提升稅後淨利。</li>
+                <li class="sub-list-item stagger-item"><span class="item-title">投資虧損：</span>依據法規妥善處理虧損部位，轉化為稅務優化的有利籌碼。</li>
+            </ul>
+
+            <div class="sub-group-title">個人收入：</div>
+            <ul class="sub-list-group stagger-container">
+                <li class="sub-list-item stagger-item"><span class="item-title">理財產品：</span>善用各類金融理財產品的專屬稅務特性，極大化保留財富。</li>
+                <li class="sub-list-item stagger-item"><span class="item-title">境外收入：</span>針對海外所得提供合規的結構重塑，妥善運用海外免稅額度。</li>
+            </ul>
+
+            <div class="sub-group-title">資產移轉（遺產贈與）：</div>
+            <ul class="sub-list-group stagger-container" style="margin-bottom: 0;">
+                <li class="sub-list-item stagger-item"><span class="item-title">股權：</span>運用股權重組提早規劃傳承，避免高額稅負與經營權動盪。</li>
+                <li class="sub-list-item stagger-item"><span class="item-title">境外資產：</span>妥善處理境外資產的移轉路徑，確保無縫且低稅耗的交接。</li>
+                <li class="sub-list-item stagger-item"><span class="item-title">另類資產：</span>針對非傳統資產提供專屬的移轉與稅源預留策略。</li>
+                <li class="sub-list-item stagger-item"><span class="item-title">信託：</span>建立境內外信託架構，實現「預留稅源」機制與平穩交接。</li>
+            </ul>
+        </div>
+
+        <!-- 武器庫 02 -->
+        <div class="card reveal-scale">
+            <div class="chapter-num" style="top: 10px;">02</div>
+            <div class="card-header">
+                <div class="card-title"><i class="ph-light ph-arrows-left-right title-icon"></i>金流</div>
+                <div class="time-badge" style="margin-top: 12px;"><i class="ph-light ph-clock"></i> 40 MINS</div>
+            </div>
+
+            <div class="scenario-box">
+                <strong><i class="ph-light ph-lightbulb inline-icon"></i>戰略情境：</strong><br>
+                當客戶面臨資金無法解釋而卡關時，教你如何釐清脈絡，讓跨國調度暢通無阻。
+            </div>
+            
+            <div class="course-core-label" style="font-size: 15px; margin-bottom: 12px;"><i class="ph-light ph-gear inline-icon"></i>專業細項：</div>
+
+            <ul class="list-group stagger-container" style="margin-bottom: 0;">
+                <li class="list-item stagger-item"><span class="item-title">金流合規作業：</span>全面解析反洗錢與反避稅規範 (AML、CFC、CRS、Fatca)，協助客戶建立合法資金來源證明 (KYC)，化解帳戶凍結危機。</li>
+                <li class="list-item stagger-item"><span class="item-title">現金：</span>突破傳統金融機構對大額現金的嚴格審查壁壘。教你協助客戶梳理複雜的資金脈絡，讓停滯的現金能合法、合規地進入全球金融體系。</li>
+                <li class="list-item stagger-item"><span class="item-title">外匯管制地區：</span>突破資金受限地區的痛點，以合法合規途徑引導資金靈活進出。</li>
+            </ul>
+        </div>
+
+        <!-- 武器庫 03 -->
+        <div class="card reveal-scale">
+            <div class="chapter-num" style="top: 10px;">03</div>
+            <div class="card-header">
+                <div class="card-title"><i class="ph-light ph-globe-hemisphere-west title-icon"></i>環球財務架構</div>
+                <div style="font-size: 14px; color: var(--text-sub); font-weight: 500; margin-top: 6px; padding-left: 34px;">隱藏與隔離</div>
+                <div class="time-badge" style="margin-top: 16px;"><i class="ph-light ph-clock"></i> 90 MINS</div>
+            </div>
+
+            <div class="scenario-box">
+                <strong><i class="ph-light ph-lightbulb inline-icon"></i>戰略情境：</strong><br>
+                幫助客戶將雞蛋放在最安全的跨國籃子裡，築起不受單一市場波動影響的企業防護網。
+            </div>
+            
+            <div class="course-core-label" style="font-size: 15px; margin-bottom: 12px;"><i class="ph-light ph-gear inline-icon"></i>專業細項：</div>
+
+            <ul class="list-group stagger-container">
+                <li class="list-item stagger-item"><span class="item-title">多國管轄區佈局：</span>靈活配置新加坡、瑞士、香港、美國、英國、歐盟、杜拜等資源，打造無懈可擊的防護網。</li>
+            </ul>
+
+            <div class="sub-group-title">A. 私人環球帳戶：</div>
+            <ul class="sub-list-group stagger-container">
+                <li class="sub-list-item stagger-item"><span class="item-title">商業帳戶：</span>滿足高階營運需求，建立跨國商業收付的合法通道。</li>
+                <li class="sub-list-item stagger-item"><span class="item-title">信託帳戶：</span>提供極高隱密性與強大資產隔離功能的專屬帳戶。</li>
+                <li class="sub-list-item stagger-item"><span class="item-title">投資帳戶（私人銀行）：</span>對接國際頂級私行，享受專屬財富管理特權。</li>
+            </ul>
+
+            <div class="sub-group-title">B. 控股環球架構：</div>
+            <ul class="sub-list-group stagger-container">
+                <li class="sub-list-item stagger-item"><span class="item-title">設立控股公司：</span>建立頂層防護結構，集中管理家族與企業資產。</li>
+                <li class="sub-list-item stagger-item"><span class="item-title">跨境股權架構：</span>精密設計股權結構，確保控制權穩固。</li>
+                <li class="sub-list-item stagger-item"><span class="item-title">投審會處理：</span>協同專業律師處理繁瑣的投審會申報，確保合規通關。</li>
+                <li class="sub-list-item stagger-item"><span class="item-title">公司章程法務：</span>量身打造專屬章程與跨境法務銜接，杜絕糾紛。</li>
+                <li class="sub-list-item stagger-item"><span class="item-title">金流運作：</span>確保架構建立後，資金得以循合規路徑於境內外高效流轉。</li>
+            </ul>
+
+            <div class="sub-group-title">C. 基金架構：</div>
+            <ul class="sub-list-group stagger-container">
+                <li class="sub-list-item stagger-item">設立專屬基金結構，提供極高隱密性的資金屏障與投資彈性。</li>
+            </ul>
+
+            <div class="sub-group-title">D. 跨境基金架構_Samir：</div>
+            <ul class="sub-list-group stagger-container" style="margin-bottom: 0;">
+                <li class="sub-list-item stagger-item">運用專屬架構，實現更進階的資產保護與稅務優化。</li>
+            </ul>
+        </div>
+
+        <!-- 武器庫 04 -->
+        <div class="card reveal-scale">
+            <div class="chapter-num" style="top: 10px;">04</div>
+            <div class="card-header">
+                <div class="card-title"><i class="ph-light ph-briefcase title-icon"></i>私人財務室</div>
+                <div style="font-size: 14px; color: var(--text-sub); font-weight: 500; margin-top: 6px; padding-left: 34px;">稅務、財務與融資</div>
+                <div class="time-badge" style="margin-top: 16px;"><i class="ph-light ph-clock"></i> 40 MINS</div>
+            </div>
+
+            <div class="scenario-box">
+                <strong><i class="ph-light ph-lightbulb inline-icon"></i>戰略情境：</strong><br>
+                企業主需要的不是一份死板計畫書，而是能陪跑到底的專屬幕僚，徹底消除行政摩擦力。
+            </div>
+            
+            <div class="course-core-label" style="font-size: 15px; margin-bottom: 12px;"><i class="ph-light ph-gear inline-icon"></i>專業細項：</div>
+
+            <ul class="list-group stagger-container" style="margin-bottom: 0;">
+                <li class="list-item stagger-item"><span class="item-title">整合專業領域：</span>全面涵蓋財務、商務、法務、行政、工商，提供一站式解決方案。</li>
+                <li class="list-item stagger-item"><span class="item-title">資深顧問：</span>具備宏觀視野的領航者，負責策略定調與頂層架構諮詢。</li>
+                <li class="list-item stagger-item"><span class="item-title">專家顧問：</span>針對稅法、融資等特定領域，提供精準的深度專案解析。</li>
+                <li class="list-item stagger-item"><span class="item-title">專案執行：</span>專責落地運營團隊，處理繁瑣合規文件，確保規劃完美實現。</li>
+            </ul>
+        </div>
+
+        <!-- 武器庫 05 -->
+        <div class="card reveal-scale">
+            <div class="chapter-num" style="top: 10px;">05</div>
+            <div class="card-header">
+                <div class="card-title"><i class="ph-light ph-trend-up title-icon"></i>資產管理</div>
+                <div class="time-badge" style="margin-top: 16px;"><i class="ph-light ph-clock"></i> 90 MINS</div>
+            </div>
+
+            <div class="scenario-box">
+                <strong><i class="ph-light ph-lightbulb inline-icon"></i>戰略情境：</strong><br>
+                打破傳統二級市場侷限！帶你認識如何協助客戶取得稀缺的頂層標的，極大化被動現金流。
+            </div>
+            
+            <div class="course-core-label" style="font-size: 15px; margin-bottom: 12px;"><i class="ph-light ph-gear inline-icon"></i>專業細項：</div>
+
+            <ul class="list-group stagger-container" style="margin-bottom: 0;">
+                <li class="list-item stagger-item"><span class="item-title">期現套利：</span>運用模型驅動，打造低風險中等報酬的穩健引擎。</li>
+                <li class="list-item stagger-item"><span class="item-title">統計學套利：</span>透過演算法捕捉期貨市場價差，實現中等風險高報酬。</li>
+                <li class="list-item stagger-item"><span class="item-title">私人銀行資產管理：</span>代表客戶協作國際頂尖私行，客製化跨市場配置。</li>
+                <li class="list-item stagger-item"><span class="item-title">Crypto 借貸平台：</span>數位資產合規放貸，具備風險緩衝機制，創造優於傳統金融的孳息。</li>
+                <li class="list-item stagger-item"><span class="item-title">一級市場：</span>協助客戶取得私募基金、不動產、創投、私募信貸等一般理財無法觸及的稀缺配額。</li>
+            </ul>
+        </div>
+
+        <!-- 武器庫 06 -->
+        <div class="card reveal-scale">
+            <div class="chapter-num" style="top: 10px;">06</div>
+            <div class="card-header">
+                <div class="card-title"><i class="ph-light ph-bank title-icon"></i>私人與企業融資</div>
+                <div class="time-badge" style="margin-top: 16px;"><i class="ph-light ph-clock"></i> 40 MINS</div>
+            </div>
+
+            <div class="scenario-box">
+                <strong><i class="ph-light ph-lightbulb inline-icon"></i>戰略情境：</strong><br>
+                當客戶滿手好牌卻缺乏現金時，教你在「不破壞既有投資部位」前提下，以資產撬動資金。
+            </div>
+            
+            <div class="course-core-label" style="font-size: 15px; margin-bottom: 12px;"><i class="ph-light ph-gear inline-icon"></i>專業細項：</div>
+
+            <ul class="list-group stagger-container" style="margin-bottom: 0;">
+                <li class="list-item stagger-item"><span class="item-title">高淨值不動產：</span>導入財務重塑，極致解放與活化頂級不動產的流動性。</li>
+                <li class="list-item stagger-item"><span class="item-title">企業融資：</span>透過專屬財務室進行財報優化包裝，梳理真實營運價值，精準對接頂級銀行關係資源。</li>
+                <li class="list-item stagger-item"><span class="item-title">融資公司：</span>靈活運用集團專屬融資資源，免除傳統銀行繁瑣審核。</li>
+                <li class="list-item stagger-item"><span class="item-title">私募信貸：</span>透過非銀行借貸管道，提供大額過橋資金，迅速解決流動性缺口。</li>
+            </ul>
+        </div>
+
+        <!-- 武器庫 07 -->
+        <div class="card reveal-scale">
+            <div class="chapter-num" style="top: 10px;">07</div>
+            <div class="card-header">
+                <div class="card-title"><i class="ph-light ph-shield-check title-icon"></i>家族傳承財務室</div>
+                <div style="font-size: 14px; color: var(--text-sub); font-weight: 500; margin-top: 6px; padding-left: 34px;">軟性傳承規劃</div>
+                <div class="time-badge" style="margin-top: 16px;"><i class="ph-light ph-clock"></i> 40 MINS</div>
+            </div>
+
+            <div class="scenario-box">
+                <strong><i class="ph-light ph-lightbulb inline-icon"></i>戰略情境：</strong><br>
+                傳承不只是財富的轉移，更是家族意志的延續。替客戶精準規劃跨世代的完美交接。
+            </div>
+            
+            <div class="course-core-label" style="font-size: 15px; margin-bottom: 12px;"><i class="ph-light ph-gear inline-icon"></i>專業細項：</div>
+
+            <ul class="list-group stagger-container" style="margin-bottom: 0;">
+                <li class="list-item stagger-item"><span class="item-title">傳承佈局：</span>運用遺囑與境內外信託安排，建立最堅固的資產護城河以應對婚姻與訴訟風險。</li>
+                <li class="list-item stagger-item"><span class="item-title">教育、意義、家訓：</span>為二代、三代培養財商與接班訓練，撰寫家族憲章延續核心價值。</li>
+                <li class="list-item stagger-item"><span class="item-title">傳承的藝術：</span>針對不同類型資產安排策略，精準規劃「給什麼、怎麼給」，實現穩健的世代交接。</li>
+            </ul>
+        </div>
+
+        <!-- 武器庫總結 -->
+        <div class="card reveal-scale" style="padding: 28px;">
+            <div class="takeaway-box" style="margin-top: 0;">
+                <div class="takeaway-badge"><i class="ph-fill ph-diamond"></i> 實戰賦能</div>
+                <div class="takeaway-title">裝備全方位的頂級財富管理與傳承解方</div>
+                未來面對高資產客戶錯綜複雜的稅務壁壘、跨境金流受阻或世代交接難題時，您將具備獨立診斷的眼光，並能靈活策劃精準解方，展現不可取代的實務戰力。
+            </div>
+        </div>
+
+        <!-- 第四章 -->
+        <h2 class="section-title reveal-left"><i class="ph-light ph-presentation-chart"></i>四、整合思考與案例解析</h2>
+        <div class="card reveal-scale">
+            <div class="card-header" style="flex-direction: row; justify-content: space-between; align-items: center;">
+                <div class="card-title">實戰案例深度剖析</div>
+                <div class="time-badge"><i class="ph-light ph-graduation-cap"></i> 1-2 SESSIONS</div>
+            </div>
+
+            <div class="purpose-box">
+                <div class="purpose-title"><i class="ph-light ph-target"></i>核心目的</div>
+                <div class="purpose-text">告別紙上談兵！再強大的金融武器，若找不到切入點也無法成交。本章將帶你直擊頂層客戶最私密、複雜的真實商戰現場。透過拆解各種瀕臨死局的富豪難題，教你如何將前三章的單一服務，靈活揉合成讓客戶「無法拒絕」的全方位專案提案。</div>
+            </div>
+
+            <div class="course-core-label"><i class="ph-light ph-book-open-text inline-icon"></i>課程核心內容：</div>
+
+            <ul class="list-group stagger-container">
+                <li class="list-item stagger-item">方總案例剖析</li>
+                <li class="list-item stagger-item">大陸房地產資金撤離解局</li>
+                <li class="list-item stagger-item">癌末四期緊急傳承應對</li>
+                <li class="list-item stagger-item">東南亞支付牌照戰略佈局</li>
+                <li class="list-item stagger-item">電子業採購佣金合規化處理</li>
+                <li class="list-item stagger-item">國內繼承與投資致富雙線規劃</li>
+            </ul>
+
+            <div class="takeaway-box">
+                <div class="takeaway-badge"><i class="ph-fill ph-diamond"></i> 實戰賦能</div>
+                <div class="takeaway-title">淬鍊解決複雜商業難題的專案操盤力</div>
+                賦予您面對多元且極端的家族情境時，皆能冷靜擘劃破局藍圖。您將具備統整各項金融武器的能力，能當場提出具備高度執行力的客製化提案，大幅推升大單締結率。
+            </div>
+        </div>
+
+        <!-- 特別加碼 -->
+        <h2 class="section-title reveal-left"><i class="ph-light ph-gift"></i>特別加碼 (Bonus)</h2>
+        
+        <div class="card card-bonus reveal-scale" style="padding: 28px; margin-bottom: 32px;">
+            <div class="purpose-box" style="margin-bottom: 0;">
+                <div class="purpose-title"><i class="ph-light ph-target"></i>核心目的</div>
+                <div class="purpose-text">頂級財富管理的戰場，拚的不只是金融工具的組合，更是談判籌碼與法規套利的宏觀視角。本加碼章節將為你注入高階幕僚的戰略思維，補足促成頂尖大單的「最後一哩路」，賦予你在高端局中無往不利的絕對優勢。</div>
+            </div>
+        </div>
+
+        <div class="course-core-label reveal-scale" style="margin-bottom: 24px; color: var(--vc-navy);"><i class="ph-light ph-book-open-text inline-icon"></i>戰略加餐內容：</div>
+
+        <div class="card card-bonus reveal-scale">
+            <div class="card-header" style="flex-direction: row; justify-content: space-between; align-items: center;">
+                <div class="card-title">金融監管（牌照）差異</div>
+                <div class="time-badge"><i class="ph-light ph-clock"></i> 30 MINS</div>
+            </div>
+
+            <div class="scenario-box">
+                <strong><i class="ph-light ph-lightbulb inline-icon"></i>戰略情境：</strong><br>
+                當客戶在跨國資產配置上猶豫不決時，你需要具備跨國法規的「降維打擊」能力。這堂課教你如何把枯燥的監管法規，轉化為引導客戶決策的超級助力。
+            </div>
+            
+            <div class="course-core-label" style="font-size: 15px; margin-bottom: 12px;"><i class="ph-light ph-gear inline-icon"></i>專業細項：</div>
+
+            <ul class="list-group stagger-container">
+                <li class="list-item stagger-item">深入解析 <span class="item-title">台灣、新加坡、香港</span> 三地金融監管（牌照）的法規差異與紅利空間，化法規阻力為你的提案助力。</li>
+            </ul>
+        </div>
+
+        <div class="card card-bonus reveal-scale">
+            <div class="card-header" style="flex-direction: row; justify-content: space-between; align-items: center;">
+                <div class="card-title">業務技術與心理博弈</div>
+                <div class="time-badge"><i class="ph-light ph-clock"></i> 20 MINS</div>
+            </div>
+
+            <div class="scenario-box">
+                <strong><i class="ph-light ph-lightbulb inline-icon"></i>戰略情境：</strong><br>
+                面對見多識廣的頂流富豪，傳統的銷售話術往往會引發防備心。你將學習真正影響大腦決策的心理博弈機制，讓客戶在不知不覺中主動向你靠攏，甚至依賴你的專業判斷。
+            </div>
+            
+            <div class="course-core-label" style="font-size: 15px; margin-bottom: 12px;"><i class="ph-light ph-gear inline-icon"></i>專業細項：</div>
+
+            <ul class="list-group stagger-container">
+                <li class="list-item stagger-item">深度掌握談判桌上的 <span class="item-title">領導力與權力法則</span>，實戰演練 <span class="item-title">推力與拉力</span> 的高階心理戰術。</li>
+            </ul>
+        </div>
+
+        <div class="card card-bonus reveal-scale" style="padding: 24px;">
+            <div class="takeaway-box" style="margin-top: 0;">
+                <div class="takeaway-badge"><i class="ph-fill ph-diamond"></i> 實戰賦能</div>
+                <div class="takeaway-title">獲取跨國監管紅利與高階談判籌碼</div>
+                讓您在面對見多識廣的企業主時，能將生硬的法規轉化為引導決策的利器，並靈活運用推拉等心理戰術。您將於談判桌上掌握絕對主導權，從容促成頂級案件的最終委任。
+            </div>
+        </div>
+
+    </main>
+
+    <!-- 封底總結 (Boutique Conclusion) -->
+    <div class="conclusion-section reveal-up">
+        <div class="conclusion-content">
+            <i class="ph-light ph-quotes conclusion-icon"></i>
+            <h2 class="conclusion-title">成為金字塔頂端<span class="highlight">無可取代的戰略智囊</span></h2>
+            <div class="conclusion-text">
+                <p>財富的積累，源自客戶多年的卓越眼光與辛勤耕耘；而財富的延續，則仰賴您嚴謹的風險控管與前瞻的佈局。</p>
+                <p>面對日益嚴格的全球監管與瞬息萬變的市場，真正的家族傳承，不僅是資產的轉移，更是家族精神與基業的永續護航。客戶需要的，不再是推銷單一產品的業務，而是能為家族建構一道跨越週期防護網的頂層幕僚。</p>
+                <p>透過這場核心培訓，島宇家族辦公室將毫無保留地為您注入國際級的金融視野，並與在地化的合規實務無縫結合。我們不僅要賦予您解決眼前財務挑戰的武器，更要帶領您完成職涯的終極蛻變。</p>
+                
+                <!-- 精品分隔線 -->
+                <div class="manifesto-divider">
+                    <span class="line"></span>
+                    <span class="icon">❖</span>
+                    <span class="line"></span>
+                </div>
+                
+                <!-- 語意優化與強制斷行防呆 -->
+                <div class="manifesto-end">
+                    <span>傳承，不是財富的終點，</span>
+                    <span style="margin-bottom: 12px;">而是家族榮光永續的起點。</span>
+                    <span>而這場培訓，正是您捨棄舊有框架、</span>
+                    <span>躍升為富豪專屬頂層幕僚的最佳起點。</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="app-footer">
+        ISLAND UNIVERSE CO., LTD.<br>
+        <span style="font-size: 9px; opacity: 0.6; display: block; margin-top: 6px;">All Rights Reserved. Strictly Confidential.</span>
+    </footer>
+
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        // 優化 IntersectionObserver 參數，讓動畫觸發時機更自然
+        const observerOptions = { root: null, rootMargin: '0px 0px -8% 0px', threshold: 0.15 };
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => { 
+                if (entry.isIntersecting) { 
+                    entry.target.classList.add('active'); 
+                    if(entry.target.classList.contains('card')) {
+                        // 確保卡片內部的錯開動畫也被觸發
+                        entry.target.querySelectorAll('.stagger-item, .stagger-container').forEach(el => el.classList.add('active'));
+                    }
+                    // 執行一次後即解除觀察，節省效能
+                    observer.unobserve(entry.target); 
+                } 
+            });
+        }, observerOptions);
+        
+        // 觀察所有需要動畫的元素
+        document.querySelectorAll('.reveal-up, .reveal-left, .reveal-scale, .card').forEach(el => observer.observe(el));
+        
+        // 首頁 Banner 載入時立即執行動畫
+        setTimeout(() => { 
+            document.querySelectorAll('.hero-header .reveal-blur').forEach(el => el.classList.add('active')); 
+        }, 100);
+    });
+</script>
+
+</body>
+</html>
